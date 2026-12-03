@@ -292,14 +292,18 @@ export class Renderer {
 
   /** Title screen: logo, tagline, a live board behind, how-to summary. */
   drawTitleBoard(ctx, game, now) {
-    // A gentle demo board so the title never looks empty.
+    // A gentle demo board so the title never looks empty: only the bottom
+    // rows, dimmed hard, so the logo and buttons stay readable over it.
     const tiles = game.board.allTiles();
     for (const tile of tiles) {
-      if (tile.letter === '·') continue;
+      if (tile.letter === '·' || tile.row < 5) continue;
       const { x, y } = Game.cellXY(tile.col, tile.y);
+      ctx.save();
+      ctx.globalAlpha = 0.55;
       this.drawTile(ctx, tile, x, y, now);
+      ctx.restore();
     }
-    ctx.fillStyle = 'rgba(20,18,31,0.45)';
+    ctx.fillStyle = 'rgba(20,18,31,0.55)';
     ctx.fillRect(0, 0, VIEW_W, VIEW_H);
   }
 
@@ -333,10 +337,19 @@ export class Renderer {
       cx += w + 14;
     }
 
+    // A solid backing panel behind the buttons, so no board tile shows
+    // through them or the footer line.
+    ctx.fillStyle = 'rgba(20,18,31,0.94)';
+    roundRect(ctx, 430, 492, 420, 198, 18);
+    ctx.fill();
+    ctx.strokeStyle = PALETTE.panelEdge;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
     for (const b of layoutButtons(game)) this.drawButton(ctx, b);
     ctx.fillStyle = PALETTE.faint;
-    ctx.font = '600 14px system-ui, sans-serif';
-    ctx.fillText('ENTER to start  •  H how to play  •  no install, no network — just letters', VIEW_W / 2, 668);
+    ctx.font = '600 13px system-ui, sans-serif';
+    ctx.fillText('ENTER to start  •  H how to play  •  no install, no network', VIEW_W / 2, 668);
     void now;
   }
 
