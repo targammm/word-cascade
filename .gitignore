@@ -1,0 +1,5 @@
+# Word Cascade — local scratch, never shipped
+out/
+tmp/
+*.log
+.DS_Store
