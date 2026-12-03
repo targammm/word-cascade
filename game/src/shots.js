@@ -134,7 +134,7 @@ export function stageShot(name, game, now) {
   }
 
   // play: an early round, a five-letter word just cleared.
-  game.board.fillSeeded(rng, 3);
+  game.board.fillSeeded(rng, 4);
   put(game, 2, 5, 'B');
   put(game, 3, 5, 'R');
   put(game, 4, 5, 'A');

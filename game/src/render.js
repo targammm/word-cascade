@@ -342,23 +342,23 @@ export class Renderer {
 
   /** Game over: final score, stats, the words found. */
   drawGameOver(ctx, game, now) {
-    ctx.fillStyle = 'rgba(20,18,31,0.72)';
+    ctx.fillStyle = 'rgba(20,18,31,0.88)';
     ctx.fillRect(0, 0, VIEW_W, VIEW_H);
     const cx = VIEW_W / 2;
     ctx.textAlign = 'center';
     ctx.fillStyle = PALETTE.danger;
     ctx.font = '800 64px system-ui, sans-serif';
-    ctx.fillText('GAME OVER', cx, 150);
+    ctx.fillText('GAME OVER', cx, 140);
     ctx.fillStyle = PALETTE.ink;
     ctx.font = '600 20px system-ui, sans-serif';
-    ctx.fillText(game.overReason, cx, 188);
+    ctx.fillText(game.overReason, cx, 176);
 
     ctx.fillStyle = PALETTE.dim;
     ctx.font = '700 15px system-ui, sans-serif';
-    ctx.fillText('FINAL SCORE', cx, 248);
+    ctx.fillText('FINAL SCORE', cx, 232);
     ctx.fillStyle = PALETTE.accent;
-    ctx.font = '800 84px system-ui, sans-serif';
-    ctx.fillText(String(game.score), cx, 330);
+    ctx.font = '800 80px system-ui, sans-serif';
+    ctx.fillText(String(game.score), cx, 310);
 
     const stats = [
       ['WORDS', String(game.wordsCleared)],
@@ -370,19 +370,19 @@ export class Renderer {
     for (const [label, value] of stats) {
       ctx.fillStyle = PALETTE.dim;
       ctx.font = '700 13px system-ui, sans-serif';
-      ctx.fillText(label, sx, 388);
+      ctx.fillText(label, sx, 372);
       ctx.fillStyle = PALETTE.ink;
       ctx.font = '800 24px system-ui, sans-serif';
-      ctx.fillText(value, sx, 420);
+      ctx.fillText(value, sx, 402);
       sx += 170;
     }
 
-    // Words found, newest last, two columns.
-    const found = game.wordsFound.slice(-12);
+    // Words found: six at most, two columns of three, clear of the buttons.
+    const found = game.wordsFound.slice(-6);
     if (found.length > 0) {
       ctx.fillStyle = PALETTE.dim;
       ctx.font = '700 14px system-ui, sans-serif';
-      ctx.fillText('WORDS YOU FOUND', cx, 462);
+      ctx.fillText('WORDS YOU FOUND', cx, 446);
       ctx.font = '600 16px system-ui, sans-serif';
       const half = Math.ceil(found.length / 2);
       for (let i = 0; i < found.length; i += 1) {
@@ -390,7 +390,7 @@ export class Renderer {
         const row = i % half;
         ctx.fillStyle = PALETTE.ink;
         ctx.textAlign = col < 0 ? 'right' : 'left';
-        ctx.fillText(`${found[i].word}  +${found[i].points}`, cx + col * 20, 492 + row * 24);
+        ctx.fillText(`${found[i].word}  +${found[i].points}`, cx + col * 20, 474 + row * 26);
       }
       ctx.textAlign = 'center';
     }
@@ -438,8 +438,8 @@ export class Renderer {
       ly += 44;
     }
     ctx.fillStyle = PALETTE.dim;
-    ctx.font = '600 15px system-ui, sans-serif';
-    ctx.fillText('KEYS — letters: pick tiles · ENTER: submit · BACKSPACE: un-pick · ESC: clear · M: mute · H: close', x + 32, y + h - 28);
+    ctx.font = '600 14px system-ui, sans-serif';
+    ctx.fillText('KEYS — type letters to pick · ENTER submit · BACKSPACE un-pick · ESC clear · M mute', x + 32, y + h - 28);
     ctx.fillStyle = PALETTE.faint;
     ctx.font = '600 14px system-ui, sans-serif';
     ctx.fillText('Click anywhere or press H / ESC to close', x + 32, y + h - 52);

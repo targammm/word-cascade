@@ -244,15 +244,25 @@ export class Game {
     const scored = this.scoreWord(raw);
     const picked = [...this.selection];
     const hasBomb = picked.some((t) => t.kind === 'bomb');
-    const cleared = this.board.clearTiles(picked);
+    // A bomb clears its row as the board stands when the word is submitted:
+    // collect the row's other tiles BEFORE removing the word, or the tiles
+    // above would already have dropped into the row and be swept with it.
+    let rowVictims = [];
+    if (hasBomb) {
+      const pickedIds = new Set(picked.map((t) => t.id));
+      const rows = new Set(picked.filter((t) => t.kind === 'bomb').map((t) => t.row));
+      for (const row of rows) {
+        for (let c = 0; c < COLS; c += 1) {
+          const tile = this.board.at(c, row);
+          if (tile && !pickedIds.has(tile.id)) rowVictims.push(tile);
+        }
+      }
+    }
+    const cleared = this.board.clearTiles([...picked, ...rowVictims]);
     let bonus = 0;
     if (hasBomb) {
-      const rows = new Set(picked.filter((t) => t.kind === 'bomb').map((t) => t.row));
-      const gone = [];
-      for (const row of rows) gone.push(...this.board.clearRow(row, new Set(picked.map((t) => t.id))));
-      bonus = gone.length * BOMB_ROW_BONUS;
-      for (const t of gone) cleared.push(t);
-      this.sounds.boom();
+      bonus = rowVictims.length * BOMB_ROW_BONUS;
+      if (rowVictims.length > 0) this.sounds.boom();
     }
     const points = scored.points + bonus;
     this.score += points;

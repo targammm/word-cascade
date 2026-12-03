@@ -12,7 +12,7 @@ let nextTileId = 1;
 /** A tile: one letter on the board. `kind` is normal, wild (star) or bomb. */
 export function makeTile(letter, kind = 'normal') {
   return {
-    id: nextTileId,
+    id: nextTileId++,
     letter,
     kind,
     col: 0,

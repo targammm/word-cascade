@@ -21,8 +21,8 @@ export function layoutButtons(game) {
   }
   if (game.screen === SCREEN_OVER) {
     return [
-      { id: 'again', label: '↻  PLAY AGAIN  (R)', x: 490, y: 528, w: 300, h: 64, enabled: true },
-      { id: 'howto', label: 'HOW TO PLAY', x: 490, y: 608, w: 300, h: 48, enabled: true },
+      { id: 'again', label: '↻  PLAY AGAIN  (R)', x: 490, y: 556, w: 300, h: 64, enabled: true },
+      { id: 'howto', label: 'HOW TO PLAY', x: 490, y: 636, w: 300, h: 48, enabled: true },
     ];
   }
   // Playing: submit + clear under the word box, how-to + sound below them.
