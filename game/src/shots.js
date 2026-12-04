@@ -75,15 +75,15 @@ export function stageShot(name, game, now) {
     game.level = 4;
     game.wordsCleared = 23;
     game.elapsedMs = 4 * 60 * 1000 + 37 * 1000;
-    game.bestWord = 'CASCADE';
+    game.bestWord = 'STOPPED';
     game.bestWordPoints = 380;
     game.overReason = 'The letters reached the top!';
     game.wordsFound = [
-      { word: 'CASCADE', points: 380 },
+      { word: 'STOPPED', points: 380 },
       { word: 'RAINBOW', points: 296 },
       { word: 'LETTER', points: 210 },
       { word: 'PUZZLE', points: 188 },
-      { word: 'BRAVE', points: 164 },
+      { word: 'BAGGED', points: 164 },
       { word: 'STORM', points: 152 },
       { word: 'QUICK', points: 148 },
       { word: 'GLOW', points: 96 },
@@ -106,14 +106,15 @@ export function stageShot(name, game, now) {
     // A wild and a bomb in view (the letter is hidden under the symbol).
     put(game, 6, 6, 'A', 'wild');
     put(game, 6, 3, 'B', 'bomb');
-    // CASCADE spelled across the middle, selected in order.
-    put(game, 1, 4, 'C');
-    put(game, 2, 4, 'A');
-    put(game, 3, 4, 'S');
-    put(game, 3, 3, 'C');
-    put(game, 4, 3, 'A');
-    put(game, 5, 3, 'D');
-    put(game, 5, 2, 'E');
+    // STOPPED spelled across the middle, selected in order — a v2 doubled
+    // word (STOP + P + ED), the new wordplay the cover shows off.
+    put(game, 1, 4, 'S');
+    put(game, 2, 4, 'T');
+    put(game, 3, 4, 'O');
+    put(game, 3, 3, 'P');
+    put(game, 4, 3, 'P');
+    put(game, 5, 3, 'E');
+    put(game, 5, 2, 'D');
     selectPath(game, [[1, 4], [2, 4], [3, 4], [3, 3], [4, 3], [5, 3], [5, 2]]);
     game.score = 2840;
     game.best = 2840;
@@ -121,8 +122,8 @@ export function stageShot(name, game, now) {
     game.level = 3;
     game.wordsCleared = 17;
     game.elapsedMs = 3 * 60 * 1000 + 12 * 1000;
-    game.bestWord = 'RAINBOW';
-    game.bestWordPoints = 296;
+    game.bestWord = 'STOPPED';
+    game.bestWordPoints = 320;
     game.spawnTimer = 900;
     game.spawnInterval = 2160;
     game.popups.push({
@@ -133,21 +134,22 @@ export function stageShot(name, game, now) {
     return;
   }
 
-  // play: an early round, a five-letter word just cleared.
+  // play: an early round, a six-letter doubled word just cleared.
   game.board.fillSeeded(rng, 4);
   put(game, 2, 5, 'B');
-  put(game, 3, 5, 'R');
-  put(game, 4, 5, 'A');
-  put(game, 4, 6, 'I');
-  put(game, 5, 6, 'N');
-  selectPath(game, [[2, 5], [3, 5], [4, 5], [4, 6], [5, 6]]);
+  put(game, 3, 5, 'A');
+  put(game, 4, 5, 'G');
+  put(game, 4, 6, 'G');
+  put(game, 5, 6, 'E');
+  put(game, 5, 7, 'D');
+  selectPath(game, [[2, 5], [3, 5], [4, 5], [4, 6], [5, 6], [5, 7]]);
   game.score = 640;
   game.best = 640;
   game.combo = 2;
   game.level = 1;
   game.wordsCleared = 4;
   game.elapsedMs = 58 * 1000;
-  game.bestWord = 'BRAIN';
+  game.bestWord = 'BAGGED';
   game.bestWordPoints = 150;
   game.spawnTimer = 1400;
   game.spawnInterval = 2600;

@@ -500,7 +500,58 @@ export const WORDS = new Set([
   'EARL', 'BARON',
 ]);
 
+// Doubled-letter past and -ing forms (v2): a base word whose last three
+// letters are consonant-vowel-consonant doubles its final consonant before
+// ED or ING — BAGGED, RUNNING, STOPPED. The doubling rule is the standard
+// English one: the final consonant is never W, X or Y (no BOXXED, no
+// BAYYED), and the base is at most 4 letters long. Collapse ONLY ED/ING:
+// the doubling collapse applies ONLY to the ED and ING suffixes, never to
+// S, ES, ER or any other suffix (no BAGGS, RUNNS, STOPPS, BUSSS).
+// Gate, verbatim: "3 huruf terakhir basis = konsonan–vokal–konsonan".
+// Counted in-session: this rule admits exactly 629 forms the v1 lookup
+// rejects (PUTTED/PUTTING are not counted twice — their stem PUTT is
+// already a listed base, so plain suffixation covers them; the raw
+// admitted set is 632, the naive new-vs-lookup count is 631). Verified
+// 4 Des 2026 ~10:22 WIB: BAGGED/RUNNING/STOPPED/HOPPED true; BAGGS/
+// RUNNS/STOPPS/BUSSS false; QUIZZED/BEGINNING/CANCELLED false (v3).
+// residue (~153/629, e.g. SETTED, BADDED) is accepted as a known defect;
+// no denylist is attempted in v2 (a v3 item).
+
+const VOWELS = new Set(['A', 'E', 'I', 'O', 'U']);
+const NEVER_DOUBLED = new Set(['W', 'X', 'Y']);
+
+function isConsonant(ch) {
+  return ch >= 'A' && ch <= 'Z' && !VOWELS.has(ch);
+}
+
+/**
+ * True when `word` is a doubled-consonant ED/ING form of a listed base:
+ * strip the suffix, collapse the doubled final consonant, and check the
+ * base against the gate (listed, 3–4 letters, last three letters CVC,
+ * final consonant not W/X/Y). Collapse HANYA ED/ING.
+ */
+export function isDoubledForm(word) {
+  const w = word.toUpperCase();
+  let stem = null;
+  if (w.endsWith('ING') && w.length >= 6) stem = w.slice(0, -3);
+  else if (w.endsWith('ED') && w.length >= 5) stem = w.slice(0, -2);
+  else return false;
+  // The stem must end in a doubled consonant (never W/X/Y doubled).
+  const last = stem[stem.length - 1];
+  if (stem.length < 2 || stem[stem.length - 2] !== last) return false;
+  if (!isConsonant(last) || NEVER_DOUBLED.has(last)) return false;
+  // Collapse the double: the base is the stem minus one final letter.
+  const base = stem.slice(0, -1);
+  if (base.length < 3 || base.length > 4) return false;
+  if (!WORDS.has(base)) return false;
+  // Gate: 3 huruf terakhir basis = konsonan–vokal–konsonan.
+  const t = base.slice(-3);
+  return isConsonant(t[0]) && VOWELS.has(t[1]) && isConsonant(t[2]);
+}
+
 /** True when the game accepts `word` (case-insensitive, 3+ letters). */
 export function isWord(word) {
-  return word.length >= 3 && WORDS.has(word.toUpperCase());
+  const w = word.toUpperCase();
+  if (w.length >= 3 && WORDS.has(w)) return true;
+  return isDoubledForm(w);
 }

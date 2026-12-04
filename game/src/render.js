@@ -349,7 +349,7 @@ export class Renderer {
     for (const b of layoutButtons(game)) this.drawButton(ctx, b);
     ctx.fillStyle = PALETTE.faint;
     ctx.font = '600 13px system-ui, sans-serif';
-    ctx.fillText('ENTER to start  •  H how to play  •  no install, no network', VIEW_W / 2, 668);
+    ctx.fillText('ENTER to start  •  H how to play  •  doubled words score: BAGGED, RUNNING, STOPPED', VIEW_W / 2, 668);
     void now;
   }
 
@@ -439,6 +439,7 @@ export class Renderer {
       ['★ WILD', 'A star tile stands for ANY letter — the game finds the word that fits.'],
       ['BOMB', 'Spell a word that includes a bomb and its whole row explodes for bonus points.'],
       ['LEVELS', 'Every 6 words the rain falls faster. How long can you keep the board clear?'],
+      ['DOUBLED', 'Doubled letters count: BAGGED, RUNNING, STOPPED all score.'],
     ];
     let ly = y + 104;
     for (const [head, body] of lines) {
